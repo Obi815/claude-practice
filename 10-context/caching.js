@@ -3,7 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic();
 
 // Build a long, stable system prompt (needs 512+ tokens to cache)
-const policies = Array.from({ length: 60 }, (_, i) =>
+const policies = Array.from({ length: 5 }, (_, i) =>
     `Policy ${i + 1}: Refund requests for order type ${i + 1} must be reviewed within ${(i % 5) + 1} business days and logged in the support tracker.`
 );
 const systemPrompt = `You are a support assistant for Acme Store. Follow these policies exactly:\n${policies.join("\n")}`;
